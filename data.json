@@ -1,0 +1,183 @@
+{
+  "configuracion": {
+    "anchoBase": 1280,
+    "altoBase": 720,
+    "velocidad": 4
+  },
+ "personajesJugables": {
+    "mensajera": {
+      "nombre": "La Mensajera",
+      "vistas": {
+        "abajo": "assets/personajes/mensajera/frente.png",
+        "arriba": "assets/personajes/mensajera/espalda.png",
+        "izquierda": "assets/personajes/mensajera/izquierda.png",
+        "derecha": "assets/personajes/mensajera/derecha.png"
+      }
+    },
+    "mensajero": {
+      "nombre": "El Mensajero",
+      "vistas": {
+        "abajo": "assets/personajes/mensajero/frente.png",
+        "arriba": "assets/personajes/mensajero/espalda.png",
+        "izquierda": "assets/personajes/mensajero/izquierda.png",
+        "derecha": "assets/personajes/mensajero/derecha.png"
+      }
+    }
+  },
+  "mapaCentral": {
+    "fondo": "assets/central/mapa_central.jpg",
+    "pines": [
+      { "misionId": "mision1", "titulo": "Misión 1: El Plan de Tacubaya (1858)", "x": 300, "y": 410 },
+      { "misionId": "mision2", "titulo": "Misión 2: Leyes de Reforma (1859)", "x": 640, "y": 350 },
+      { "misionId": "mision3", "titulo": "Misión 3: Batalla de Calpulalpan (1860)", "x": 960, "y": 420 }
+    ]
+  },
+  "escenas": {
+    "mision1": {
+      "id": "mision1",
+      "titulo": "Misión 1: El Plan de Tacubaya y los Dos Gobiernos (1858)",
+      "fondo": "assets/central/mision1/escenario.jpg",
+      "inicio": { "x": 240, "y": 260 },
+      "profundidad": { "yMin": 220, "yMax": 600, "escalaMin": 0.65, "escalaMax": 1.0 },
+      "zonaCaminable": [
+        [
+          { "x": 180, "y": 230 },
+          { "x": 420, "y": 240 },
+          { "x": 750, "y": 320 },
+          { "x": 1080, "y": 540 },
+          { "x": 980, "y": 610 },
+          { "x": 650, "y": 400 },
+          { "x": 160, "y": 310 }
+        ]
+      ],
+      "personajesHistoricos": [
+        { "id": "miramon", "nombre": "Tropas de Miramón", "sprite": "assets/npcs/miramon.png", "x": 210, "y": 240, "animacion": "respirar" },
+        { "id": "grupo_plaza", "nombre": "Guardias en Tacubaya", "sprite": "assets/npcs/grupo_tacubaya.png", "x": 320, "y": 245, "animacion": "platicar" },
+        { "id": "juarez", "nombre": "Benito Juárez", "sprite": "assets/npcs/juarez.png", "x": 1020, "y": 530, "animacion": "respirar" }
+      ],
+      "dialogos": [
+        {
+          "id": "doc_tacubaya",
+          "titulo": "Documento Histórico: Plan de Tacubaya",
+          "x": 290,
+          "y": 270,
+          "texto": "Enero de 1858: Félix Zuloaga desconoce la Constitución de 1857 mediante el Plan de Tacubaya. Debes llevar los despachos oficiales hacia Veracruz."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "reto_mision1",
+          "x": 980,
+          "y": 540,
+          "enunciado": "Llegas a Tacubaya y te encuentras con tropas sublevadas. ¿A quién debes buscar para entregar el paquete de cartas oficiales al presidente constitucional legítimo según la ley de 1857?",
+          "opciones": [
+            { "texto": "A Ignacio Comonfort, quien sigue gobernando sin oposición.", "correcta": false },
+            { "texto": "A Benito Juárez, quien era presidente de la Suprema Corte de Justicia.", "correcta": true },
+            { "texto": "A Miguel Miramón, líder del ejército en la capital.", "correcta": false }
+          ],
+          "puntosAcierto": 50,
+          "puntosError": -30,
+          "insignia": "Salvoconducto Liberal",
+          "feedbackCorrecto": "Tras el autogolpe de Estado de Ignacio Comonfort con el Plan de Tacubaya, Benito Juárez asumió la presidencia por ministerio de ley en enero de 1858, estableciendo su gobierno primero en Guanajuato y luego en Veracruz.",
+          "feedbackIncorrecto": "En realidad, Comonfort se arrepintió de apoyar el plan conservador y abandonó el país, mientras que Miramón era un general conservador. Por ley, el cargo recayó en Benito Juárez, presidente de la Suprema Corte."
+        }
+      ],
+      "carretaRegreso": { "sprite": "assets/ui/carreta_regreso.png", "x": 1060, "y": 580 }
+    },
+    "mision2": {
+      "id": "mision2",
+      "titulo": "Misión 2: El Puerto de Veracruz y las Leyes de Reforma (Julio 1859)",
+      "fondo": "assets/central/mision2/escenario.jpg",
+      "inicio": { "x": 200, "y": 480 },
+      "profundidad": { "yMin": 300, "yMax": 620, "escalaMin": 0.7, "escalaMax": 1.0 },
+      "zonaCaminable": [
+        [
+          { "x": 140, "y": 420 },
+          { "x": 1120, "y": 420 },
+          { "x": 1120, "y": 620 },
+          { "x": 140, "y": 620 }
+        ]
+      ],
+      "personajesHistoricos": [
+        { "id": "juarez_veracruz", "nombre": "Benito Juárez", "sprite": "assets/npcs/juarez.png", "x": 620, "y": 440, "animacion": "respirar" },
+        { "id": "grupo_veracruz", "nombre": "Asesores de Imprenta", "sprite": "assets/npcs/grupo_veracruz.png", "x": 460, "y": 445, "animacion": "platicar" }
+      ],
+      "dialogos": [
+        {
+          "id": "doc_veracruz",
+          "titulo": "Documento Histórico: Leyes de Reforma",
+          "x": 580,
+          "y": 470,
+          "texto": "07 de julio de 1859: Expedición de las Leyes de Reforma en el Puerto de Veracruz para establecer la separación definitiva entre la Iglesia y el Estado."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "reto_mision2",
+          "x": 960,
+          "y": 490,
+          "enunciado": "Logras llegar al puerto de Veracruz en julio de 1859, donde resiste el gobierno liberal. La guerra está estancada y los liberales necesitan debilitar el poder económico y político del clero, que financia al bando conservador. Como asesor de la imprenta oficial, ¿qué paquete de leyes debes ayudar a publicar para lograr este objetivo?",
+          "opciones": [
+            { "texto": "Las Leyes de Reforma, que incluyen la nacionalización de bienes del clero, el matrimonio civil y la creación del Registro Civil.", "correcta": true },
+            { "texto": "Las Siete Leyes, que establecen una república centralista y un Supremo Poder Conservador.", "correcta": false },
+            { "texto": "La Ley Lerdo original de 1856, que apenas inicia el deslinde de tierras baldías en el norte.", "correcta": false }
+          ],
+          "puntosAcierto": 50,
+          "puntosError": -30,
+          "insignia": "Imprenta de la República",
+          "feedbackCorrecto": "En julio de 1859, Juárez promulgó las Leyes de Reforma en Veracruz, logrando la separación definitiva entre la Iglesia y el Estado, además de quitarle al clero el control de nacimientos, matrimonios y cementerios.",
+          "feedbackIncorrecto": "Siete Leyes fueron una constitución centralista de 1836. La respuesta correcta son las Leyes de Reforma de 1859, que radicalizaron la postura liberal y sentaron las bases del Estado laico mexicano."
+        }
+      ],
+      "carretaRegreso": { "sprite": "assets/ui/carreta_regreso.png", "x": 1050, "y": 560 }
+    },
+    "mision3": {
+      "id": "mision3",
+      "titulo": "Misión 3: Batalla de Calpulalpan y Entrada a la CDMX (1860–1861)",
+      "fondo": "assets/central/mision3/escenario.jpg",
+      "inicio": { "x": 180, "y": 480 },
+      "profundidad": { "yMin": 300, "yMax": 620, "escalaMin": 0.7, "escalaMax": 1.0 },
+      "zonaCaminable": [
+        [
+          { "x": 140, "y": 420 },
+          { "x": 1120, "y": 420 },
+          { "x": 1120, "y": 620 },
+          { "x": 140, "y": 620 }
+        ]
+      ],
+      "personajesHistoricos": [
+        { "id": "ortega", "nombre": "Gral. Jesús González Ortega", "sprite": "assets/npcs/ortega.png", "x": 540, "y": 450, "animacion": "respirar" },
+        { "id": "grupo_calpulalpan", "nombre": "Tropas Liberales", "sprite": "assets/npcs/grupo_calpulalpan.png", "x": 380, "y": 445, "animacion": "platicar" },
+        { "id": "juarez_cdmx", "nombre": "Benito Juárez en CDMX", "sprite": "assets/npcs/juarez.png", "x": 1020, "y": 460, "animacion": "respirar" }
+      ],
+      "dialogos": [
+        {
+          "id": "doc_calpulalpan",
+          "titulo": "Dato Histórico: Diciembre de 1860",
+          "x": 490,
+          "y": 480,
+          "texto": "Tras tres años de guerra civil, los ejércitos liberal y conservador se enfrentan en San Miguel Calpulalpan, Estado de México, en la batalla decisiva."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "reto_mision3",
+          "x": 920,
+          "y": 500,
+          "enunciado": "Es diciembre de 1860. Después de tres años de sangrientas batallas, los ejércitos se preparan para el enfrentamiento definitivo cerca de Calpulalpan, Estado de México. El ejército liberal está listo para dar el golpe final contra las tropas conservadoras de Miguel Miramón. ¿Qué general liberal dirige esta batalla decisiva que abre las puertas de la Ciudad de México?",
+          "opciones": [
+            { "texto": "General Ignacio Zaragoza.", "correcta": false },
+            { "texto": "General Jesús González Ortega.", "correcta": true },
+            { "texto": "General Leonardo Márquez.", "correcta": false }
+          ],
+          "puntosAcierto": 100,
+          "puntosError": -30,
+          "insignia": "Medalla de Cronista de la Reforma",
+          "feedbackCorrecto": "El 22 de diciembre de 1860, el general Jesús González Ortega venció a Miguel Miramón en la Batalla de Calpulalpan. Con esta victoria terminó la Guerra de Reforma y Benito Juárez pudo entrar triunfante a la Ciudad de México en enero de 1861.",
+          "feedbackIncorrecto": "Aunque Ignacio Zaragoza participó en la campaña liberal y luego brillaría en Puebla en 1862 y Leonardo Márquez era un general conservador, el comandante victorioso en Calpulalpan fue Jesús González Ortega, cuya victoria puso fin a la guerra civil."
+        }
+      ],
+      "carretaRegreso": { "sprite": "assets/ui/carreta_regreso.png", "x": 1060, "y": 560 }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Guerra de Reforma (1858–1861)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="juego-wrapper">
+    <!-- HUD Superior -->
+    <header id="hud" class="oculto">
+      <div class="hud-dato"><strong>Cronista:</strong> <span id="hud-personaje">-</span></div>
+      <div class="hud-dato" id="hud-titulo">Mapa Central</div>
+      <div class="hud-acciones">
+        <span class="hud-dato"><strong>Puntos:</strong> <span id="hud-puntos">0</span></span>
+        <button id="btn-volver-central" class="btn-hud oculto">↩ Mapa Central</button>
+      </div>
+    </header>
+
+    <!-- Vista 1: Selección de Mensajero -->
+    <section id="vista-seleccion" class="pantalla-activa">
+      <div class="pergamino-panel">
+        <h1>La Guerra de Reforma (1858–1861)</h1>
+        <p>Eres un mensajero y cronista de la época; tus decisiones definirán si logras llevar documentos vitales a salvo.</p>
+        <div id="grid-personajes" class="grid-personajes"></div>
+      </div>
+    </section>
+
+    <!-- Vista 2: Mapa Central (Estilo Candy Crush) -->
+    <section id="vista-central" class="oculto">
+      <div id="lienzo-central" class="lienzo-mapa"></div>
+    </section>
+
+    <!-- Vista 3: Escenario Jugable (Misiones) -->
+    <section id="vista-escenario" class="oculto">
+      <div id="lienzo-escenario" class="lienzo-mapa">
+        <svg id="capa-debug" viewBox="0 0 1280 720" class="oculto"></svg>
+        <div id="capa-entidades"></div>
+        <div id="jugador" class="entidad-jugador"></div>
+      </div>
+      <div class="controles-ayuda">Usa las flechas (↑ ↓ ← →) para caminar | Presiona <strong>M</strong> para trazar zonas caminables</div>
+    </section>
+
+    <!-- Vista 4: Conclusión Final -->
+    <section id="vista-final" class="oculto">
+      <div class="pergamino-panel">
+        <h1>¡FELICIDADES!</h1>
+        <p>¡Misión cumplida! Has sobrevivido a la Guerra de Reforma. Aunque los liberales triunfaron y consolidaron el Estado laico y la Constitución de 1857, México quedó en la ruina económica. Esta falta de recursos obligaría al presidente Juárez a suspender el pago de la deuda externa en 1861, provocando la Intervención Francesa poco tiempo después.</p>
+        <p class="puntaje-final">Puntaje Final: <strong id="texto-puntaje-final">0</strong> pts</p>
+        <button id="btn-reiniciar" class="btn-epoca">Volver a Jugar</button>
+      </div>
+    </section>
+
+    <!-- Modal Único para Diálogos y Preguntas -->
+    <div id="modal-overlay" class="oculto">
+      <div class="pergamino-modal">
+        <h2 id="modal-titulo"></h2>
+        <p id="modal-cuerpo"></p>
+        <div id="modal-opciones"></div>
+        <button id="btn-cerrar-modal" class="btn-epoca">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

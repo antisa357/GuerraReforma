@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background: #1a1510;
+  color: #2b1d0e;
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#juego-wrapper {
+  width: 100%;
+  max-width: 1280px;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  background: #2c2218;
+  border: 4px solid #8c6d46;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.oculto { display: none !important; }
+
+/* HUD */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  background: rgba(28, 20, 12, 0.9);
+  color: #f3e5c8;
+  border-bottom: 2px solid #b58d3d;
+  font-size: 1rem;
+}
+
+.hud-acciones {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-hud {
+  background: #8b261d;
+  color: #f4e8cf;
+  border: 1px solid #f0c96b;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.btn-hud:hover { background: #a83227; }
+
+/* Paneles de Pergamino */
+.pantalla-activa, #vista-final {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #4a3825, #1d150e);
+  padding: 2rem;
+}
+
+.pergamino-panel, .pergamino-modal {
+  background: #f4e8cf;
+  border: 3px solid #7a5832;
+  padding: 2rem 2.5rem;
+  max-width: 680px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.pergamino-panel h1, .pergamino-modal h2 {
+  color: #4a2e12;
+  margin-bottom: 1rem;
+}
+
+.pergamino-panel p, .pergamino-modal p {
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.puntaje-final {
+  font-size: 1.25rem;
+  color: #5c3a18;
+}
+
+.grid-personajes {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.card-personaje {
+  background: #ebd8b3;
+  border: 2px solid #8c6d46;
+  padding: 1rem;
+  width: 210px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.card-personaje:hover {
+  transform: translateY(-4px);
+  border-color: #b58d3d;
+}
+
+.card-personaje img {
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  object-position: 0 0;
+  margin-bottom: 0.5rem;
+}
+
+/* Lienzo de Mapa */
+.lienzo-mapa {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-size: 100% 100%;
+  background-position: center;
+}
+
+/* Pines Interactivos */
+.pin-mapa {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: #8b261d;
+  color: #f4e8cf;
+  border: 2px solid #f0c96b;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 20;
+  animation: latido-pin 1.8s infinite ease-in-out;
+  white-space: nowrap;
+}
+
+.pin-bloqueado {
+  background: #4a443e;
+  border-color: #7d746b;
+  color: #b5ada4;
+  animation: none;
+  cursor: not-allowed;
+}
+
+.pin-completado {
+  background: #2d5a36;
+  border-color: #9be0a8;
+}
+
+@keyframes latido-pin {
+  0%, 100% { transform: translate(-50%, -100%) scale(1); }
+  50% { transform: translate(-50%, -106%) scale(1.07); }
+}
+
+/* Jugador y NPCs */
+.entidad-jugador {
+  position: absolute;
+  width: 64px;
+  height: 80px;
+  transform-origin: bottom center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: bottom center;
+  z-index: 15;
+  filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.55));
+}
+
+.caminando {
+  animation: paso-caminar 0.35s infinite alternate ease-in-out;
+}
+
+@keyframes paso-caminar {
+  0% { margin-top: 0px; }
+  100% { margin-top: -4px; }
+}
+
+.npc-entidad {
+  position: absolute;
+  transform-origin: bottom center;
+  z-index: 12;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.5));
+}
+
+.anim-platicar {
+  animation: murmullo-plaza 2.3s infinite ease-in-out;
+}
+
+@keyframes murmullo-plaza {
+  0%, 100% { transform: translate(-50%, -100%) scale(1, 1) skewX(0deg); }
+  50% { transform: translate(-50%, -100%) scale(1.02, 0.98) skewX(1.3deg); }
+}
+
+.anim-respirar {
+  animation: respirar-npc 2.8s infinite ease-in-out;
+}
+
+@keyframes respirar-npc {
+  0%, 100% { transform: translate(-50%, -100%) scaleY(1); }
+  50% { transform: translate(-50%, -100%) scaleY(0.98); }
+}
+
+.carreta-btn {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  width: 95px;
+  cursor: pointer;
+  z-index: 25;
+  animation: latido-pin 2s infinite ease-in-out;
+}
+
+/* Modal */
+#modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 10, 5, 0.78);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 1.5rem;
+}
+
+.btn-opcion {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #ebd8b3;
+  border: 2px solid #7a5832;
+  padding: 10px 14px;
+  margin: 8px 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.btn-opcion:hover { background: #dfc490; }
+
+.btn-epoca {
+  margin-top: 1rem;
+  background: #5c3a18;
+  color: #f4e8cf;
+  border: 2px solid #b58d3d;
+  padding: 10px 22px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+}
+
+#capa-debug {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+}
+
+.controles-ayuda {
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+  background: rgba(28, 20, 12, 0.82);
+  color: #f3e5c8;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  z-index: 30;
+}
